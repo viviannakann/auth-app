@@ -46,7 +46,7 @@ export default function HomeScreen() {
             </View>
             <View style={styles.infoContent}>
               <Text style={styles.infoLabel}>Name</Text>
-              <Text style={styles.infoValue}>{user?.name}</Text>
+              <Text style={styles.infoValueSmall}>{user?.name}</Text>
             </View>
           </View>
 
@@ -58,7 +58,7 @@ export default function HomeScreen() {
             </View>
             <View style={styles.infoContent}>
               <Text style={styles.infoLabel}>Email</Text>
-              <Text style={styles.infoValue}>{user?.email}</Text>
+              <Text style={styles.infoValueSmall}>{user?.email}</Text>
             </View>
           </View>
         </View>
@@ -69,14 +69,16 @@ export default function HomeScreen() {
           <Text style={styles.logoutButtonText}>Logout</Text>
         </TouchableOpacity>
 
-        {/* Debug Storage Button */}
-        <TouchableOpacity
-          style={styles.debugButton}
-          onPress={() => router.push(Routes.DEBUG_STORAGE)}
-        >
-          <Ionicons name="code-outline" size={20} color={Colors.primary} />
-          <Text style={styles.debugButtonText}>View Storage (Debug)</Text>
-        </TouchableOpacity>
+        {/* Debug Storage Button - only visible in development */}
+        {__DEV__ && (
+          <TouchableOpacity
+            style={styles.debugButton}
+            onPress={() => router.push(Routes.DEBUG_STORAGE)}
+          >
+            <Ionicons name="code-outline" size={20} color={Colors.primary} />
+            <Text style={styles.debugButtonText}>View Storage (Debug)</Text>
+          </TouchableOpacity>
+        )}
 
         {/* Footer Info */}
         <View style={styles.footer}>
@@ -140,6 +142,9 @@ const styles = StyleSheet.create({
   infoValue: {
     ...TextStyles.title,
   },
+  infoValueSmall: {
+    ...TextStyles.body,
+  },
   divider: {
     height: 1,
     backgroundColor: Colors.gray5,
@@ -171,5 +176,7 @@ const styles = StyleSheet.create({
     ...TextStyles.link,
     marginLeft: Spacing.sm,
   },
-  footerText: TextStyles.caption,
+  footerText: {
+    ...TextStyles.caption,
+  },
 });
